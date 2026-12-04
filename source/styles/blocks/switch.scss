@@ -84,6 +84,123 @@
   text-align: center;
 }
 
+.vibe-slider {
+  margin: 0 0 60px;
+}
+
+.vibe-slider__viewport {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 30px;
+  user-select: none;
+  height: 410px;
+
+  @media (min-width: $tablet-width) {
+    height: 550px;
+  }
+}
+
+.vibe-slider__track {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: auto;
+  gap: 10px;
+  transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+
+  @media (min-width: $tablet-width) {
+    gap: 30px;
+  }
+}
+
+.vibe-slider__item {
+  list-style: none;
+  min-width: 0;
+
+  &--centered {
+    grid-column: 1 / -1;
+    justify-self: center;
+    max-width: calc(50% - 5px);
+
+    @media (min-width: $tablet-width) {
+      max-width: calc(50% - 15px);
+    }
+
+    .vibe-card {
+      width: 100%;
+    }
+  }
+}
+
+.vibe-slider__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.vibe-slider__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  cursor: pointer;
+  transition:
+    border-color 0.3s,
+    background-color 0.3s,
+    color 0.3s,
+    opacity 0.3s;
+
+  &:hover:not(:disabled) {
+    border-color: $main-color;
+    background-color: rgba($main-color, 0.1);
+    color: $main-color;
+  }
+
+  &:focus-visible {
+    outline: 2px dashed $main-color;
+    outline-offset: 4px;
+  }
+
+  &:active:not(:disabled) {
+    background-color: rgba($main-color, 0.2);
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.vibe-slider__progress {
+  position: relative;
+  flex-grow: 1;
+  max-width: 300px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.vibe-slider__progress-bar {
+  height: 100%;
+  border-radius: 2px;
+  background-color: $main-color;
+  transition: width 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
 .vibe-list {
   display: grid;
   grid-template-columns: 1fr;
@@ -101,8 +218,8 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 260px;
-  padding: 30px;
+  height: 200px;
+  padding: 20px;
   overflow: hidden;
   border-radius: 20px;
   color: #ffffff;
@@ -110,6 +227,11 @@
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
+
+  @media (min-width: $tablet-width) {
+    height: 260px;
+    padding: 30px;
+  }
 
   &::after {
     position: absolute;
@@ -193,14 +315,21 @@
 
 .vibe-card__tag {
   position: absolute;
-  top: 20px;
-  left: 20px;
+  top: 15px;
+  left: 15px;
   z-index: 1;
-  padding: 6px 12px;
+  padding: 4px 10px;
   border-radius: 65px;
   background-color: $main-color;
   color: #000000;
-  font-size: 14px;
+  font-size: 12px;
+
+  @media (min-width: $tablet-width) {
+    top: 20px;
+    left: 20px;
+    padding: 6px 12px;
+    font-size: 14px;
+  }
 }
 
 .vibe-card__name,
@@ -211,15 +340,27 @@
 }
 
 .vibe-card__name {
-  margin-bottom: 8px;
-  font-size: 30px;
+  margin-bottom: 6px;
+  font-size: 22px;
   font-weight: 400;
-  letter-spacing: -0.9px;
+  letter-spacing: -0.6px;
+
+  @media (min-width: $tablet-width) {
+    margin-bottom: 8px;
+    font-size: 30px;
+    letter-spacing: -0.9px;
+  }
 }
 
 .vibe-card__desc {
-  font-size: 16px;
+  font-size: 13px;
+  line-height: 1.3;
   opacity: 0.9;
+
+  @media (min-width: $tablet-width) {
+    font-size: 16px;
+    line-height: 1.4;
+  }
 }
 
 @keyframes panel-in {
@@ -251,6 +392,20 @@
       url("../../images/project-depth@2x.webp") 2x,
       url("../../images/project-depth@1x.png") 1x,
       url("../../images/project-depth@2x.png") 2x
+    );
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.vibe-card--nowhere {
+  background-color: #1a1a1f;
+  background-image:
+    image-set(
+      url("../../images/project-nowhere@1x.webp") 1x,
+      url("../../images/project-nowhere@2x.webp") 2x,
+      url("../../images/project-nowhere@1x.jpg") 1x,
+      url("../../images/project-nowhere@2x.jpg") 2x
     );
   background-repeat: no-repeat;
   background-position: center;
