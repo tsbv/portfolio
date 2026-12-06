@@ -67,6 +67,7 @@
         <span class="switch__thumb" aria-hidden="true"></span>
         <button class="switch__btn switch__btn--active" type="button" role="tab" aria-selected="true" aria-controls="panel-markup" id="tab-markup">Верстка</button>
         <button class="switch__btn" type="button" role="tab" aria-selected="false" aria-controls="panel-vibe" id="tab-vibe" tabindex="-1">Vibe Coding <span class="switch__badge">AI</span></button>
+        <button class="switch__btn" type="button" role="tab" aria-selected="false" aria-controls="panel-extensions" id="tab-extensions" tabindex="-1">Расширения</button>
       </div>
       <div class="projects__panel" id="panel-markup" role="tabpanel" aria-labelledby="tab-markup">
       <ul class="projects__list reset-list">
@@ -211,6 +212,20 @@
             </button>
           </div>
         </div>
+      </div>
+      <div class="projects__panel" id="panel-extensions" role="tabpanel" aria-labelledby="tab-extensions" hidden>
+        <p class="projects__vibe-note">Расширения для браузеров:</p>
+        <ul class="extensions-list reset-list">
+          <li class="extensions-list__item">
+            <a class="extension-card extension-card--currency-converter" href="https://chromewebstore.google.com/detail/currency-converter/pojmckbachekchcncemdhekddhbbkgme" target="_blank" rel="noreferrer noopener">
+              <span class="extension-card__badge">Chrome</span>
+              <div class="extension-card__content">
+                <h3 class="extension-card__name">Currency Converter</h3>
+                <p class="extension-card__desc">Конвертер валют с поддержкой множества валют и автоматическим обновлением курсов.</p>
+              </div>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
