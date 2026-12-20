@@ -18,7 +18,7 @@
   top: 5px;
   bottom: 5px;
   left: 5px;
-  width: calc(33.333% - 5px);
+  width: calc(33.33% - 5px);
   border-radius: 999px;
   background-color: $main-color;
   transform: translateX(calc(var(--thumb-index) * 100%));
@@ -70,6 +70,22 @@
   letter-spacing: 0.05em;
 }
 
+.ai-projects {
+  padding-bottom: 0;
+}
+
+.ai-projects__badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0.35em 0.7em;
+  border-radius: 20px;
+  background-color: #000000;
+  color: $main-color;
+  font-size: 0.32em;
+  letter-spacing: 0.05em;
+  vertical-align: middle;
+}
+
 .projects__panel[hidden] {
   display: none;
 }
@@ -78,7 +94,8 @@
   animation: panel-in 0.45s ease both;
 }
 
-.projects__vibe-note {
+.projects__vibe-note,
+.ai-projects__note {
   margin: 0 0 30px;
   color: rgba(255, 255, 255, 0.7);
   text-align: center;
@@ -93,7 +110,7 @@
   overflow: hidden;
   margin-bottom: 30px;
   user-select: none;
-  height: 410px;
+  height: 650px;
 
   @media (min-width: $tablet-width) {
     height: 550px;
@@ -218,7 +235,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  height: 200px;
+  height: 320px;
   padding: 20px;
   overflow: hidden;
   border-radius: 20px;
@@ -333,7 +350,8 @@
 }
 
 .vibe-card__name,
-.vibe-card__desc {
+.vibe-card__desc,
+.vibe-card__arch {
   position: relative;
   z-index: 1;
   margin: 0;
@@ -360,6 +378,17 @@
   @media (min-width: $tablet-width) {
     font-size: 16px;
     line-height: 1.4;
+  }
+}
+
+.vibe-card__arch {
+  margin-top: 6px;
+  font-size: 10px;
+  line-height: 1.35;
+  opacity: 0.75;
+
+  @media (min-width: $tablet-width) {
+    font-size: 12px;
   }
 }
 
@@ -411,7 +440,9 @@
   background-position: center;
   background-size: cover;
 }
-.extensions-list {
+
+.extensions-list,
+.telegram-list {
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px;
@@ -427,7 +458,8 @@
   }
 }
 
-.extension-card {
+.extension-card,
+.telegram-card {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -470,7 +502,8 @@
   }
 }
 
-.extension-card__badge {
+.extension-card__badge,
+.telegram-card__badge {
   position: absolute;
   top: 15px;
   right: 15px;
@@ -490,13 +523,15 @@
   }
 }
 
-.extension-card__content {
+.extension-card__content,
+.telegram-card__content {
   position: relative;
   z-index: 1;
   margin-top: auto;
 }
 
-.extension-card__name {
+.extension-card__name,
+.telegram-card__name {
   margin: 0 0 6px;
   font-size: 22px;
   font-weight: 400;
@@ -509,7 +544,8 @@
   }
 }
 
-.extension-card__desc {
+.extension-card__desc,
+.telegram-card__desc {
   margin: 0;
   font-size: 13px;
   line-height: 1.3;
@@ -533,4 +569,22 @@
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
+}
+
+.telegram-card--pokupella {
+  background-color: #ffffff;
+  background-image:
+    image-set(
+      url("../../images/project-pokupella@1x.webp") 1x,
+      url("../../images/project-pokupella@2x.webp") 2x,
+      url("../../images/project-pokupella@1x.jpg") 1x,
+      url("../../images/project-pokupella@2x.jpg") 2x
+    );
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+}
+
+.telegram-card--pokupella::after {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.45) 55%, transparent 85%);
 }

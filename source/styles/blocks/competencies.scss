@@ -38,7 +38,7 @@
     color 0.2s ease,
     box-shadow 0.2s ease;
 
-  &:nth-child(-n + 3) {
+  &--highlighted {
     border-color: $main-color;
     background-color: $main-color;
     color: #000000;
